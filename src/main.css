@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+    --font-display: "SF Pro Display", "sans-serif";
+}
+
+/* SF Pro Display */
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('./fonts/SF-Pro-Display-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('./fonts/SF-Pro-Display-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('./fonts/SF-Pro-Display-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('./fonts/SF-Pro-Display-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Helvetica Neue */
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeue-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeue-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeue-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeue-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;  scroll-behavior: auto;}
+
+@layer base {
+    body {
+        font-family: 'SF Pro Display', serif;
+    }
+}
+
+@layer components {
+    .display-1 { @apply text-[5rem] md:text-[6.5rem] font-bold leading-none; }
+    .display-2 { @apply text-[4rem] md:text-[6rem] leading-none; }
+    .display-3 { @apply text-[3rem] md:text-[3.5rem]  leading-none; }
+    .display-4 { @apply text-[2rem] md:text-[2rem] xl:text-[2.5rem] leading-none; }
+    .heading-1 { @apply text-[1.25rem] md:text-[1.75rem] ; }
+    .heading-2 { @apply text-lg md:text-xl; }
+    .heading-3 { @apply text-base md:text-lg; }
+
+    .text-gradient {
+        @apply bg-gradient-to-l from-[#8BCEFF] to-[#FFD5BB] bg-clip-text text-transparent;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center
+        px-6 py-5 rounded-full font-bold text-sm
+        transition-colors duration-200
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    }
+
+    .btn-gradient-border {
+        @apply relative inline-flex items-center justify-center font-medium rounded-full p-[2px]
+        bg-gradient-to-r hover:bg-gradient-to-l from-[#8BCEFF] to-[#FFD5BB];
+    }
+    .btn-gradient-border > span {
+        @apply rounded-full px-6 py-5 text-sm font-bold;
+    }
+}
+@layer utilities {
+    .text-amber-100 {
+        color: #C5C5C5;
+    }
+    .bg-stone-50 {
+        background-color: #F5F5F7;
+    }
+    .bg-lime-300 {
+        background-color: #DFF587;
+    }
+}
+
+#hero-text {
+    will-change: transform;
+    backface-visibility: hidden;  /* иногда помогает от «микроразмытости» шрифта */
+}
+
+/* 1) Регистрируем тип переменной, чтобы она плавно анимировалась */
+@property --g-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* 2) Класс градиентного текста с вращением */
+.text-gradient-move {
+    /* оставляем клип текста из Tailwind */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* заменяем статичный tailwind-градиент на свой */
+    --g-angle: 0deg;
+    background-image: linear-gradient(var(--g-angle), #8BCEFF, #FFD5BB);
+
+    /* собственно вращение */
+    animation: gradient-rotate 8s linear infinite;
+}
+
+/* 3) Ключевые кадры — крутим угол */
+@keyframes gradient-rotate {
+    to { --g-angle: 360deg; }
+}
+
+/* 4) Уважим reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .text-gradient-move { animation: none; }
+}
+
+.progress-text {
+    position: relative;
+    display: inline-block;
+    line-height: 1.15;
+}
+.progress-text__base,
+.progress-text__fill { margin: 0; }
+.progress-text__base .line {
+    color: #64748b; /* slate-500 */
+}
+.progress-text__fill {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    color: transparent;
+}
+.progress-text__fill .line {
+    --p: 0%;
+    background: linear-gradient(90deg, #ffffff 0 var(--p), transparent var(--p) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card-cert { transition: transform .3s, box-shadow .3s; }
+.card-cert.is-center { transform: scale(1);}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.card-cert img, .card-cert svg { pointer-events: none; }
+.card-cert, .card-cert * { user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+
+/* курсор теперь по классу */
+.drag-cursor {
+    width: 48px; height: 48px; border-radius: 9999px;
+    background: rgba(50,50,50,0.1);
+    border: 2px solid #888;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translate(-50%,-50%);
+    transition: background .15s, border-color .15s;
+    pointer-events: none;
+}
+.drag-cursor.dragging {
+    background: rgba(0,123,255,0.13);
+    border-color: #007bff;
+}
+
+.team-item {
+    @apply hover:bg-lime-300 bg-gray-300 cursor-pointer w-full md:w-[11rem] rounded-full flex items-center gap-6 h-[5rem] px-3;
+}
+.team-item > .team-member {
+    @apply hidden
+}
+.team-item > .team-open {
+    @apply ml-auto mr-3 size-[2.5rem] bg-black rounded-full flex items-center justify-center
+}
+
+.team-item.active {
+    @apply bg-lime-300 md:w-[15rem]
+}
+.team-item.active > .team-member {
+    @apply block font-bold
+}
+.team-item.active > .team-open {
+    @apply hidden
+}
+
+/* мягкое “затухание” по краям (если не хотите — удалите правило ниже) */
+.partners-wrap {
+    /* маска работает в большинстве современных браузеров */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    @apply flex
+}
+
+/* плавная лента */
+.partners-track {
+    display: flex;
+    align-items: center;
+    width: max-content;            /* дорожка шириной по содержимому */
+    animation: partners-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+/* ключевые кадры: уезжаем влево на половину длины дорожки (т.к. контент продублирован) */
+@keyframes partners-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* уважение prefers-reduced-motion — останавливаем движение */
+@media (prefers-reduced-motion: reduce) {
+    .partners-track { animation: none; }
+}
+
+.callUs {
+    @apply relative py-4 px-6 hover:pr-8 rounded-full font-bold text-sm z-0 hidden md:block
+}
+
+.callUs::after {
+    content: "";
+    position: absolute;
+    right: -0.75rem;
+    width: 1rem; height: 1rem; display: inline-block;
+    background-color: currentColor;
+    mask: no-repeat center/contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='18' viewBox='0 0 15 18'%3E%3Cpath d='M15 11L15 6.5C15 6.5 10.3188 5.43544 7.5 4.25C4.39676 2.94492 0 -6.55e-07 0 -6.55e-07L-7.64949e-07 17.5C-7.64949e-07 17.5 4.39676 14.5551 7.5 13.25C10.3188 12.0646 15 11 15 11Z'/%3E%3C/svg%3E");
+}
+
+.accordion {
+    @apply flex flex-col w-full mx-auto justify-center border border-gray-300 rounded-md
+}
+.accordion .item {
+    @apply border-b border-gray-300
+}
+.accordion .item-header {
+    @apply flex justify-between cursor-pointer
+}
+.accordion .item-body {
+    @apply hidden
+}
+.accordion .item-header .item-header__icon {
+    @apply size-12 hidden md:flex items-center justify-center  rounded-full
+}
+.accordion .item-header .item-header__title {
+    @apply font-medium
+}
+.accordion .item.active .item-header__icon {
+    @apply transform rotate-45 bg-blue-600
+}
+.accordion .item.active .item-body {
+    @apply block
+}
+.accordion .item:hover .item-header__icon {
+    @apply bg-blue-600
+}
+.accordion .item:hover .item-header__title {
+    @apply text-blue-600
+}
+.article-card {
+    @apply col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3
+}
+.main_nav li {
+    @apply py-2
+}
+.main_nav > li > .active {
+    @apply text-black
+}
+.main_nav > li > a {
+    @apply tracking-wider  text-black/50 hover:text-black
+}
+.footer_nav> li > .active {
+    @apply text-white hover:text-white py-2 px-4
+}
+.footer_nav> li > a {
+    @apply text-gray-400 hover:text-white py-1 px-6 md:px-12
+}
+
+.blog-content p {
+    @apply text-gray-700 pb-3
+}
