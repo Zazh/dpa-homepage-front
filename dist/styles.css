@@ -904,6 +904,9 @@
   .pb-\[3rem\] {
     padding-bottom: 3rem;
   }
+  .pb-\[4rem\] {
+    padding-bottom: 4rem;
+  }
   .pb-\[6rem\] {
     padding-bottom: 6rem;
   }
@@ -1524,6 +1527,11 @@
       padding-inline: 3rem;
     }
   }
+  .lg\:px-\[4rem\] {
+    @media (width >= 64rem) {
+      padding-inline: 4rem;
+    }
+  }
   .lg\:py-0 {
     @media (width >= 64rem) {
       padding-block: calc(var(--spacing) * 0);
@@ -1539,9 +1547,24 @@
       padding-top: calc(var(--spacing) * 0);
     }
   }
+  .lg\:pt-\[2rem\] {
+    @media (width >= 64rem) {
+      padding-top: 2rem;
+    }
+  }
+  .lg\:pt-\[4rem\] {
+    @media (width >= 64rem) {
+      padding-top: 4rem;
+    }
+  }
   .lg\:pr-4 {
     @media (width >= 64rem) {
       padding-right: calc(var(--spacing) * 4);
+    }
+  }
+  .lg\:pb-\[4rem\] {
+    @media (width >= 64rem) {
+      padding-bottom: 4rem;
     }
   }
   .lg\:pl-8 {
@@ -1948,11 +1971,11 @@ html {
 }
 .team-item {
   display: flex;
-  height: 5rem;
+  height: 4rem;
   width: 100%;
   cursor: pointer;
   align-items: center;
-  gap: calc(var(--spacing) * 6);
+  gap: calc(var(--spacing) * 4);
   border-radius: calc(infinity * 1px);
   background-color: var(--color-gray-300);
   padding-inline: calc(var(--spacing) * 3);
@@ -1962,33 +1985,47 @@ html {
     }
   }
   @media (width >= 48rem) {
-    width: 11rem;
+    width: 8rem;
   }
+}
+.team-item.active {
+  height: 4.5rem;
+  background-color: var(--color-lime-300);
+  @media (width >= 48rem) {
+    width: 12.5rem;
+  }
+}
+.team-item.active .team-member-avatar {
+  width: 3rem;
+  height: 3rem;
+}
+.team-item.active > .team-member {
+  display: flex;
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
 }
 .team-item > .team-member {
   display: none;
 }
 .team-item > .team-open {
-  margin-right: calc(var(--spacing) * 3);
   margin-left: auto;
   display: flex;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
   background-color: var(--color-black);
 }
-.team-item.active {
-  background-color: var(--color-lime-300);
-  @media (width >= 48rem) {
-    width: 15rem;
-  }
-}
-.team-item.active > .team-member {
-  display: block;
-  --tw-font-weight: var(--font-weight-bold);
-  font-weight: var(--font-weight-bold);
+.team-item .team-member-avatar {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: calc(infinity * 1px);
 }
 .team-item.active > .team-open {
   display: none;

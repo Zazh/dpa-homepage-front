@@ -131,7 +131,7 @@
                    style="
                    width:60%;
                    margin:0 auto;">
-                <source src="./src/video/main.webm" type="video/webm" />
+                <source src="./dist/video/main.webm" type="video/webm" />
             </video>
         </div>
     </section>
@@ -402,14 +402,14 @@
     <section class="bg-stone-50 px-2 lg:pl-8 lg:pr-4">
         <div class="bg-black rounded-[4rem] overflow-hidden">
             <!-- BEGIN MEMBERS -->
-            <div class="p-8 lg:p-[4rem]">
+            <div class="p-8 lg:px-[4rem] lg:pb-[4rem]">
                 <div class="grid grid-cols-12">
-                    <div class="col-span-12 md:col-span-5 xl:col-span-4">
+                    <div class="col-span-12 [ lg:pt-[2rem] ] md:col-span-5 xl:col-span-4">
                         <div id="team-member-image" class="rounded-[2rem] overflow-hidden">
                             <img src="dist/images/team-avatar.jpg" alt="" class="w-full h-full object-cover">
                         </div>
                     </div>
-                    <div id="team-detail" class="col-span-12 md:col-span-7 xl:col-span-4 xl:col-start-6 text-white">
+                    <div id="team-detail" class="col-span-12 [ lg:pt-[2rem] ] md:col-span-7 xl:col-span-4 xl:col-start-6 text-white">
                         <div class="mt-10 md:mt-0 lg:mt-10 min-h-[16rem] px-0 md:px-12 xl:px-0">
                             <p class="text-lg font-medium leading-tight text-white" id="team-member-description">
                                 <span class="text-white"></span>
@@ -440,12 +440,30 @@
                         <ul class="flex xl:flex-col flex-row gap-4 w-full items-end mt-4">
                             <li class="team-item active"
                                 data-image="dist/images/team-avatar.jpg"
-                                data-description="Мы стремимся не только обучить вас управлению дронами но и развить вашу способность применять эти знания на практике в самых различных сферах: от аэрофотосъёмки до картографии, государственной авиации. Мы создаем будущее беспилотной авиации, готовя пилотов для высокотехнологичной и безопасной работы."
-                                data-name="Анатолий Иванович Чехов"
+                                data-description="“Мы стремимся не только обучить вас управлению дронами...”"
+                                data-name="Анатолий Иванович "
                                 data-post="CEO Aerial Solutions">
-                            <span class="size-[3.5rem] rounded-full inline-block overflow-hidden">
-                                <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
-                            </span>
+
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+                                <span class="team-member team-member-name"></span>
+                                <span class="team-open">
+                                    <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H13M13 1V12M13 1L2.05263 12" stroke="white" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                            </li>
+                            <li class="team-item"
+                                data-image="dist/images/team-avatar.jpg"
+                                data-description="“Мы стремимся не только обучить вас управлению дронами...”"
+                                data-name="Анатолий Чехов"
+                                data-post="CEO Aerial Solutions">
+
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
                                 <span class="team-member team-member-name"></span>
                                 <span class="team-open">
                                 <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -456,11 +474,13 @@
                             <li class="team-item"
                                 data-image="dist/images/team-avatar.jpg"
                                 data-description="“Мы стремимся не только обучить вас управлению дронами...”"
-                                data-name="Анатолий Иванович Чехов"
+                                data-name="Анатолий Чехов"
                                 data-post="CEO Aerial Solutions">
-                            <span class="size-[3.5rem] rounded-full inline-block overflow-hidden">
-                                <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
-                            </span>
+
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
                                 <span class="team-member team-member-name"></span>
                                 <span class="team-open">
                                 <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -471,12 +491,13 @@
                             <li class="team-item"
                                 data-image="dist/images/team-avatar.jpg"
                                 data-description="“Мы стремимся не только обучить вас управлению дронами...”"
-                                data-name="Анатолий Иванович Чехов"
+                                data-name="Анатолий Чехов"
                                 data-post="CEO Aerial Solutions">
 
-                            <span class="size-[3.5rem] rounded-full inline-block overflow-hidden">
-                                <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
-                            </span>
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
                                 <span class="team-member team-member-name"></span>
                                 <span class="team-open">
                                 <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -486,16 +507,49 @@
                             </li>
                             <li class="team-item"
                                 data-image="dist/images/team-avatar.jpg"
-                                data-description="“Мы стремимся не влению дронами...”"
-                                data-name="Анатолий Иванович Чехов"
+                                data-description="“Мы стремимся не только обучить вас управлению дронами...”"
+                                data-name="Анатолий Чехов"
                                 data-post="CEO Aerial Solutions">
 
-                            <span class="size-[3.5rem] rounded-full inline-block overflow-hidden">
-                                <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
+                                <span class="team-member team-member-name"></span>
+                                <span class="team-open">
+                                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 1H13M13 1V12M13 1L2.05263 12" stroke="white" stroke-width="2"/>
+                                </svg>
                             </span>
-                                <span class="team-member">
-                                Анатолий <br> Чехов
+                            </li>
+                            <li class="team-item"
+                                data-image="dist/images/team-avatar.jpg"
+                                data-description="“Мы стремимся не только обучить вас управлению дронами...”"
+                                data-name="Анатолий Чехов"
+                                data-post="CEO Aerial Solutions">
+
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
+                                <span class="team-member team-member-name"></span>
+                                <span class="team-open">
+                                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 1H13M13 1V12M13 1L2.05263 12" stroke="white" stroke-width="2"/>
+                                </svg>
                             </span>
+                            </li>
+                            <li class="team-item"
+                                data-image="dist/images/team-avatar.jpg"
+                                data-description="“Мы стремимся не только обучить вас управлению дронами...”"
+                                data-name="Анатолий Чехов"
+                                data-post="CEO Aerial Solutions">
+
+                                <span class="team-member-avatar">
+                                    <img src="dist/images/team-avatar.jpg" class="object-cover w-full h-full" alt="">
+                                </span>
+
+                                <span class="team-member team-member-name"></span>
                                 <span class="team-open">
                                 <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M0 1H13M13 1V12M13 1L2.05263 12" stroke="white" stroke-width="2"/>

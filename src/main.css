@@ -195,20 +195,26 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 
 .team-item {
-    @apply hover:bg-lime-300 bg-gray-300 cursor-pointer w-full md:w-[11rem] rounded-full flex items-center gap-6 h-[5rem] px-3;
+    @apply hover:bg-lime-300 bg-gray-300 cursor-pointer w-full md:w-[8rem] rounded-full flex items-center gap-4 h-[4rem] px-3;
 }
+.team-item.active {
+    @apply bg-lime-300 md:w-[12.5rem] h-[4.5rem]
+}
+.team-item.active .team-member-avatar {
+    @apply size-[3rem]
+}
+.team-item.active > .team-member {
+    @apply flex font-bold text-sm
+}
+
 .team-item > .team-member {
     @apply hidden
 }
 .team-item > .team-open {
-    @apply ml-auto mr-3 size-[2.5rem] bg-black rounded-full flex items-center justify-center
+    @apply ml-auto size-[2.25rem] bg-black rounded-full flex items-center justify-center
 }
-
-.team-item.active {
-    @apply bg-lime-300 md:w-[15rem]
-}
-.team-item.active > .team-member {
-    @apply block font-bold
+.team-item .team-member-avatar {
+    @apply rounded-full inline-block overflow-hidden size-[2.5rem] flex-shrink-0
 }
 .team-item.active > .team-open {
     @apply hidden
